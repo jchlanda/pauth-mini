@@ -1,0 +1,11 @@
+# Toolchain for `cargo run-pauth`: PAuth without function pointer type
+# discrimination. Copy to .cargo/pauth.toml and fill in your paths.
+
+# A rustc whose aarch64-unknown-linux-pauthtest std is built WITHOUT
+# -Zpointer-authentication=+function-pointer-type-discrimination.
+build.rustc = "/path/to/rustc"
+
+# A clang wrapper for a sysroot (musl, compiler-rt, libunwind) built without
+# type discrimination. It links the program and compiles src/ops.c.
+target.aarch64-unknown-linux-pauthtest.linker = "/path/to/aarch64-unknown-linux-pauthtest-clang"
+env.CC_aarch64_unknown_linux_pauthtest = "/path/to/aarch64-unknown-linux-pauthtest-clang"

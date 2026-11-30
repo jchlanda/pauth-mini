@@ -1,0 +1,12 @@
+# Toolchain for `cargo run-pauth-tydisc`: PAuth with function pointer type
+# discrimination. Copy to .cargo/pauth-tydisc.toml and fill in your paths.
+
+# A rustc whose aarch64-unknown-linux-pauthtest std is built WITH
+# -Zpointer-authentication=+function-pointer-type-discrimination.
+build.rustc = "/path/to/rustc"
+
+# A clang wrapper for a sysroot (musl, compiler-rt, libunwind) built with
+# -fptrauth-function-pointer-type-discrimination, musl including the type
+# discrimination patches. It links the program and compiles src/ops.c.
+target.aarch64-unknown-linux-pauthtest.linker = "/path/to/aarch64-unknown-linux-pauthtest-clang_ty_disc"
+env.CC_aarch64_unknown_linux_pauthtest = "/path/to/aarch64-unknown-linux-pauthtest-clang_ty_disc"

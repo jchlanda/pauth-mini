@@ -1,0 +1,19 @@
+# Each PAuth mode needs its own clang wrapper and rustc. Everything linked into
+# one program must agree on type discrimination.
+#
+# Where those live is machine-specific, so it's kept in
+# .cargo/pauth.toml and .cargo/pauth-tydisc.toml, which aren't committed.
+
+# Create them from the *.toml.example files provided.
+[alias]
+run-default = ["run", "--release", "--target", "aarch64-unknown-linux-gnu",
+    "--target-dir", "target/default"]
+
+run-pauth = ["run", "--release", "--target", "aarch64-unknown-linux-pauthtest",
+    "--target-dir", "target/pauth",
+    "--config", ".cargo/pauth.toml"]
+
+run-pauth-tydisc = ["run", "--release", "--target", "aarch64-unknown-linux-pauthtest",
+    "--target-dir", "target/pauth-tydisc",
+    "--config", ".cargo/pauth-tydisc.toml",
+    "--config", 'target.aarch64-unknown-linux-pauthtest.rustflags=["-Zpointer-authentication=+function-pointer-type-discrimination"]']
